@@ -18,6 +18,7 @@ LEVELS = {
 
 
 def make_logger(level: int, log_file: Path | None = None) -> logging.Logger:
+    logging.disable(logging.NOTSET - 1)
     logging.getLogger().setLevel(logging.NOTSET)
     logger = logging.getLogger("kitchen_sink")
     logger.setLevel(level)
